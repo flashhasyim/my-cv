@@ -1,0 +1,88 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "postgresql"
+  url      = env("DATABASE_URL")
+}
+
+// Konvensi: kolom bilingual memakai akhiran En (English) dan Id (Indonesia).
+
+model AdminUser {
+  id           Int      @id @default(autoincrement())
+  email        String   @unique
+  passwordHash String
+  createdAt    DateTime @default(now())
+}
+
+model Profile {
+  id          Int      @id @default(1) // singleton
+  name        String
+  titleEn     String
+  titleId     String
+  summaryEn   String
+  summaryId   String
+  location    String
+  phone       String?
+  email       String?
+  linkedin    String?
+  github      String?
+  interestsEn String[]
+  interestsId String[]
+  photoKey    String? // key objek S3
+  cvPdfEnKey  String?
+  cvPdfIdKey  String?
+  updatedAt   DateTime @updatedAt
+}
+
+model Experience {
+  id        Int      @id @default(autoincrement())
+  company   String
+  roleEn    String
+  roleId    String
+  startYear Int
+  endYear   Int? // null = sekarang
+  bulletsEn String[]
+  bulletsId String[]
+  order     Int      @default(0)
+}
+
+model Education {
+  id          Int    @id @default(autoincrement())
+  institution String
+  degreeEn    String
+  degreeId    String
+  startYear   Int
+  endYear     Int?
+  order       Int    @default(0)
+}
+
+model SkillGroup {
+  id     Int      @id @default(autoincrement())
+  nameEn String
+  nameId String
+  items  String[]
+  order  Int      @default(0)
+}
+
+model Project {
+  id        Int      @id @default(autoincrement())
+  titleEn   String
+  titleId   String
+  bulletsEn String[]
+  bulletsId String[]
+  techs     String[]
+  url       String?
+  imageKey  String?
+  order     Int      @default(0)
+}
+
+model Language {
+  id      Int    @id @default(autoincrement())
+  nameEn  String
+  nameId  String
+  levelEn String
+  levelId String
+  order   Int    @default(0)
+}
