@@ -220,7 +220,7 @@ Di EC2 (SSH):
 ```bash
 sudo apt update && sudo apt upgrade -y
 sudo apt install -y nginx git certbot python3-certbot-nginx postgresql-client
-curl -fsSL https://deb.nodesource.com/setup_22.x | sudo -E bash -
+curl -fsSL https://deb.nodesource.com/setup_24.x | sudo -E bash -
 sudo apt install -y nodejs
 sudo npm i -g pm2
 ```
@@ -228,7 +228,7 @@ sudo npm i -g pm2
 **Cek:**
 
 ```bash
-node -v      # v22.x
+node -v      # v24.x
 nginx -v
 pm2 -v
 psql --version
@@ -374,7 +374,8 @@ curl -sI localhost:3000/en | head -1         # HTTP/1.1 200 OK
 ```bash
 cd ~/my-cv
 sudo cp deploy/nginx.conf /etc/nginx/sites-available/my-cv
-sudo nano /etc/nginx/sites-available/my-cv     # ganti example.com dengan domain Anda (2 tempat: example.com dan www.example.com)
+# Domain di deploy/nginx.conf sudah sinaubareng.fyi. Ganti bila domain Anda berbeda.
+# Pastikan Bagian 13.3 (file sertifikat) dan 13.4 (cloudflare-real-ip.conf) sudah dikerjakan.
 sudo ln -s /etc/nginx/sites-available/my-cv /etc/nginx/sites-enabled/my-cv
 sudo rm -f /etc/nginx/sites-enabled/default
 sudo nginx -t
@@ -386,30 +387,75 @@ Kalau memakai `server_name` domain dan membuka lewat IP, Nginx bisa menjawab den
 
 ## 13. Domain dan HTTPS
 
-### 13.1 DNS
+Panduan ini memakai **Cloudflare** (DNS + proxy + HTTPS) untuk domain `sinaubareng.fyi`.
+`deploy/nginx.conf` sudah ditulis untuk skema ini, jadi **kerjakan Bagian 13 sebelum `nginx -t` di Bagian 12**:
+Nginx menolak start kalau file sertifikat yang dirujuknya belum ada.
 
-Di penyedia DNS domain Anda (Route 53 atau lainnya) buat dua **A record**:
+### 13.1 DNS di Cloudflare
 
-| Nama | Tipe | Nilai |
-|---|---|---|
-| `@` (domain-anda.com) | A | Elastic IP |
-| `www` | A | Elastic IP |
+Cloudflare → pilih domain → **DNS → Records → Add record**:
 
-Tunggu propagasi (biasanya beberapa menit, kadang lebih lama). Cek: `nslookup domain-anda.com`.
+| Tipe | Name | Content | Proxy status |
+|---|---|---|---|
+| A | `@` | Elastic IP | **Proxied** (awan oranye) |
+| A | `www` | Elastic IP | **Proxied** |
 
-### 13.2 Sertifikat HTTPS
+Hapus record lama di `@` atau `www` bila ada. Pastikan nameserver domain di registrar sudah diarahkan ke
+Cloudflare (Cloudflare menampilkan dua nameserver-nya saat menambahkan domain).
+
+### 13.2 Mode SSL: Full (strict)
+
+Cloudflare → **SSL/TLS → Overview → Configure** → pilih **Full (strict)**.
+
+> Jangan pakai **Flexible**: lalu lintas Cloudflare ke server tanpa enkripsi, sehingga password dan token admin
+> lewat internet sebagai teks biasa, dan sering memicu redirect loop.
+
+Lalu di **SSL/TLS → Edge Certificates** aktifkan **Always Use HTTPS**.
+
+### 13.3 Origin Certificate (pengganti Certbot)
+
+1. Cloudflare → **SSL/TLS → Origin Server → Create Certificate**.
+2. Pilih *Generate private key and CSR with Cloudflare*, **RSA (2048)**, hostname `sinaubareng.fyi` dan `*.sinaubareng.fyi`,
+   masa berlaku **15 tahun** → **Create**.
+3. Layar berikutnya menampilkan **Origin Certificate** dan **Private Key**. Kunci privat **hanya tampil sekali**; jangan tutup halaman sebelum selesai langkah 4.
+4. Di server, simpan keduanya:
+   ```bash
+   sudo mkdir -p /etc/ssl/cloudflare
+   sudo nano /etc/ssl/cloudflare/sinaubareng.fyi.pem     # tempel Origin Certificate
+   sudo nano /etc/ssl/cloudflare/sinaubareng.fyi.key     # tempel Private Key
+   sudo chown root:root /etc/ssl/cloudflare/*
+   sudo chmod 644 /etc/ssl/cloudflare/sinaubareng.fyi.pem
+   sudo chmod 600 /etc/ssl/cloudflare/sinaubareng.fyi.key
+   ```
+
+Sertifikat ini hanya dipercaya oleh Cloudflare, bukan browser. Kalau Anda mematikan proxy (awan abu-abu), browser akan menolaknya.
+Selama proxy aktif, ini tidak masalah.
+
+### 13.4 Pulihkan IP asli pengunjung
+
+Karena semua request datang lewat Cloudflare, tanpa langkah ini `$remote_addr` selalu IP Cloudflare dan
+**rate limit backend menghitung seluruh pengunjung sebagai satu IP**. Buat daftar IP Cloudflare terbaru:
 
 ```bash
-sudo certbot --nginx -d domain-anda.com -d www.domain-anda.com
+{
+  curl -s https://www.cloudflare.com/ips-v4; echo
+  curl -s https://www.cloudflare.com/ips-v6; echo
+} | sed '/^$/d; s/^/set_real_ip_from /; s/$/;/' | sudo tee /etc/nginx/conf.d/cloudflare-real-ip.conf
+echo 'real_ip_header CF-Connecting-IP;' | sudo tee -a /etc/nginx/conf.d/cloudflare-real-ip.conf
+sudo nginx -t && sudo systemctl reload nginx
 ```
 
-Jawab email dan setujui syarat; pilih opsi **redirect HTTP ke HTTPS**. Certbot mengubah konfigurasi Nginx dan memperbarui sertifikat otomatis.
+Setelah ini lanjut ke Bagian 12 (salin `deploy/nginx.conf`, aktifkan, `nginx -t`, reload).
+Daftar IP Cloudflare sesekali berubah; ulangi perintah di atas bila perlu.
 
-```bash
-sudo certbot renew --dry-run     # pastikan pembaruan otomatis berfungsi
-```
+### 13.5 (Opsional) Kunci port 443 hanya untuk Cloudflare
 
-**Cek:** `https://domain-anda.com` terbuka dengan gembok, dan mengarah ke `/en` atau `/id`.
+Di security group EC2, ganti sumber port 443 dari `0.0.0.0/0` menjadi daftar IP Cloudflare
+(https://www.cloudflare.com/ips/). Dengan begitu server tidak bisa diakses langsung memakai IP-nya, hanya lewat Cloudflare.
+Port 80 boleh tetap terbuka atau ditutup (Cloudflare memakai 443 pada mode Full strict).
+
+**Cek:** `https://sinaubareng.fyi` terbuka dengan gembok dan mengarah ke `/en` atau `/id`;
+`https://www.sinaubareng.fyi` dialihkan ke `https://sinaubareng.fyi`.
 
 ## 14. Perbarui CORS S3
 

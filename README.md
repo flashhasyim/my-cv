@@ -36,7 +36,7 @@ Panel admin: http://localhost:3000/admin (email/password dari `ADMIN_EMAIL`/`ADM
 2. **IAM Role untuk EC2**: izinkan `s3:PutObject` pada `arn:aws:s3:::BUCKET/uploads/*`. Tidak perlu access key.
 3. **RDS PostgreSQL**: security group hanya menerima port 5432 dari security group EC2.
    Isi `DATABASE_URL` di `backend/.env` (tambahkan `?sslmode=require`).
-4. **EC2** (Ubuntu): buka port 80/443 saja (22 dibatasi ke IP Anda), pasang Node 22, Nginx, PM2, Certbot.
+4. **EC2** (Ubuntu): buka port 80/443 saja (22 dibatasi ke IP Anda), pasang Node 24, Nginx, PM2, Certbot.
 
 ## Deploy di EC2
 
