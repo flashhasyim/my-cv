@@ -6,6 +6,7 @@ import { AdminController } from './admin/admin.controller';
 import { AuthModule } from './auth/auth.module';
 import { CvController } from './cv/cv.controller';
 import { PrismaModule } from './prisma/prisma.module';
+import { FilesController } from './uploads/files.controller';
 import { UploadsController } from './uploads/uploads.controller';
 
 @Module({
@@ -15,7 +16,7 @@ import { UploadsController } from './uploads/uploads.controller';
     PrismaModule,
     AuthModule,
   ],
-  controllers: [CvController, AdminController, UploadsController],
+  controllers: [CvController, AdminController, UploadsController, FilesController],
   providers: [{ provide: APP_GUARD, useClass: ThrottlerGuard }],
 })
 export class AppModule {}

@@ -37,8 +37,20 @@ docker compose logs -f                      # lihat log
 docker compose down                         # berhenti; data tetap ada di volume pgdata
 ```
 
-Migrasi dan seed berjalan otomatis lewat service `migrate`. Upload dari panel admin butuh kredensial S3
-yang valid, dan `http://localhost:3001` harus ada di `AllowedOrigins` pada CORS bucket.
+Migrasi dan seed berjalan otomatis lewat service `migrate`. Selama `S3_BUCKET` kosong, file yang diunggah
+dari panel admin disimpan di volume `uploads` (maks. 10 MB per file). Kalau `S3_BUCKET` diisi, upload
+langsung ke S3 dan `http://localhost:3001` harus ada di `AllowedOrigins` pada CORS bucket.
+
+### Seeder screenshot project
+
+Taruh gambar di `backend/prisma/seed-images/{aisits,cs-agent,muatmuat}/` (tidak ikut git; tampil urut nama file), lalu:
+
+```bash
+docker compose run --rm seed-screenshots               # dengan Docker
+cd backend && npm run db:seed:screenshots              # tanpa Docker
+```
+
+Galeri yang sudah diisi lewat panel admin dilewati; tambahkan `-- --force` di akhir perintah untuk menggantinya.
 
 ## Menyiapkan AWS
 

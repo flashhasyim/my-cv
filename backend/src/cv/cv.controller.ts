@@ -1,6 +1,7 @@
 import { Controller, Get, NotFoundException } from '@nestjs/common';
 import { ConfigService } from '@nestjs/config';
 import { PrismaService } from '../prisma/prisma.service';
+import { assetBaseUrl } from '../uploads/asset-url';
 
 @Controller('cv')
 export class CvController {
@@ -24,10 +25,8 @@ export class CvController {
       ]);
     if (!profile) throw new NotFoundException('Profil belum diisi');
 
-    // Toleran terhadap env tanpa skema (d123.cloudfront.net) atau dengan trailing slash.
-    const raw = (this.config.get<string>('ASSET_BASE_URL') ?? '').replace(/\/+$/, '');
-    const base = raw && !/^https?:\/\//.test(raw) ? `https://${raw}` : raw;
-    // Key berawalan "/" adalah file statis di frontend/public, bukan objek S3.
+    const base = assetBaseUrl(this.config);
+    // Key berawalan "/" dilayani situs ini sendiri (upload lokal atau frontend/public), bukan S3.
     const url = (key?: string | null) =>
       key ? (key.startsWith('/') ? key : `${base}/${key}`) : null;
     return {

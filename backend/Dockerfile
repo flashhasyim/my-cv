@@ -4,6 +4,9 @@ WORKDIR /app
 # Prisma membutuhkan OpenSSL
 RUN apt-get update && apt-get install -y --no-install-recommends openssl ca-certificates && rm -rf /var/lib/apt/lists/*
 
+# Tujuan upload saat S3 tidak dipakai (di-mount sebagai volume, ditulis oleh user node)
+RUN mkdir uploads && chown node:node uploads
+
 # Berisi devDependencies (prisma CLI, tsx); dipakai juga oleh service `migrate`
 FROM base AS deps
 COPY package.json package-lock.json ./

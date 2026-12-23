@@ -34,12 +34,27 @@ services:
     depends_on:
       db: { condition: service_healthy }
 
+  # Manual: docker compose run --rm seed-screenshots
+  seed-screenshots:
+    profiles: [seed]
+    build: { context: ./backend, target: build }
+    user: node
+    entrypoint: ["npm", "run", "db:seed:screenshots"]
+    env_file: ./backend/.env
+    environment: *backend-env
+    volumes:
+      - uploads:/app/uploads
+      - ./backend/prisma/seed-images:/app/prisma/seed-images:ro
+    depends_on:
+      migrate: { condition: service_completed_successfully }
+
   backend:
     build: { context: ./backend }
     restart: unless-stopped
     init: true
     env_file: ./backend/.env
     environment: *backend-env
+    volumes: [uploads:/app/uploads]
     depends_on:
       migrate: { condition: service_completed_successfully }
     healthcheck:
@@ -62,3 +77,4 @@ services:
 
 volumes:
   pgdata:
+  uploads:
