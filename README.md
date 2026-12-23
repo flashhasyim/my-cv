@@ -28,6 +28,18 @@ npm run dev                                 # http://localhost:3000  (/api diter
 
 Panel admin: http://localhost:3000/admin (email/password dari `ADMIN_EMAIL`/`ADMIN_PASSWORD`).
 
+## Menjalankan semuanya dengan Docker
+
+```bash
+cp backend/.env.example backend/.env        # lalu isi JWT_SECRET, ADMIN_*, S3_*
+docker compose up -d --build                # http://localhost:3001 (ganti port: WEB_PORT=8080)
+docker compose logs -f                      # lihat log
+docker compose down                         # berhenti; data tetap ada di volume pgdata
+```
+
+Migrasi dan seed berjalan otomatis lewat service `migrate`. Upload dari panel admin butuh kredensial S3
+yang valid, dan `http://localhost:3001` harus ada di `AllowedOrigins` pada CORS bucket.
+
 ## Menyiapkan AWS
 
 1. **S3**: buat bucket (Block Public Access tetap aktif), pasang CloudFront dengan Origin Access Control,
