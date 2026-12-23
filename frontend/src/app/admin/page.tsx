@@ -41,6 +41,7 @@ const tabs: {
       { name: "techs", label: "Teknologi", type: "list" },
       { name: "url", label: "URL", type: "text", optional: true },
       { name: "imageKey", label: "Gambar", type: "file", accept: "image/*", optional: true },
+      { name: "screenshots", label: "Screenshot", type: "images", accept: "image/jpeg,image/png,image/webp" },
       { name: "order", label: "Urutan", type: "number" },
     ],
   },

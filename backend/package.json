@@ -21,6 +21,7 @@
     "db:migrate": "prisma migrate dev",
     "db:deploy": "prisma migrate deploy",
     "db:seed": "prisma db seed",
+    "db:seed:screenshots": "tsx prisma/seed-screenshots.ts",
     "postinstall": "prisma generate"
   },
   "dependencies": {

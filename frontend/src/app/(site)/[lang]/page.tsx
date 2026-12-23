@@ -123,6 +123,21 @@ export default async function Page({ params }: PageProps<"/[lang]">) {
                 ))}
               </p>
             )}
+            {p.screenshotUrls.length > 0 && (
+              <div className="no-print mt-4 grid grid-cols-2 gap-3 sm:grid-cols-3">
+                {p.screenshotUrls.map((src, i) => (
+                  <a key={src} href={src} target="_blank" rel="noopener noreferrer">
+                    {/* eslint-disable-next-line @next/next/no-img-element */}
+                    <img
+                      src={src}
+                      alt={`${pick(p, "title", lang)} – screenshot ${i + 1}`}
+                      loading="lazy"
+                      className="aspect-video w-full rounded border border-border object-cover object-top transition-opacity hover:opacity-80"
+                    />
+                  </a>
+                ))}
+              </div>
+            )}
           </article>
         ))}
       </Section>

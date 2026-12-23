@@ -28,17 +28,28 @@ export async function api<T = unknown>(path: string, init: RequestInit = {}): Pr
   return res.status === 204 ? (undefined as T) : res.json();
 }
 
-/** Upload file langsung ke S3 lewat presigned URL, mengembalikan key objek. */
+/** Alamat pratinjau untuk key tersimpan; key S3 dialihkan backend ke CloudFront. */
+export const previewUrl = (key: string) => (key.startsWith("/") ? key : `/api/${key}`);
+
+/** Upload file ke S3 (presigned URL) atau ke backend, mengembalikan key-nya. */
 export async function uploadFile(file: File): Promise<string> {
-  const { uploadUrl, key } = await api<{ uploadUrl: string; key: string }>(
+  const { uploadUrl, key, maxBytes } = await api<{ uploadUrl: string; key: string; maxBytes?: number }>(
     "/admin/uploads/presign",
     { method: "POST", body: JSON.stringify({ filename: file.name, contentType: file.type }) },
   );
+  if (maxBytes && file.size > maxBytes) {
+    throw new Error(`Ukuran maksimal ${Math.floor(maxBytes / 1024 / 1024)} MB`);
+  }
+  // Token hanya dikirim ke backend sendiri, tidak pernah ke S3.
+  const local = uploadUrl.startsWith("/");
   const put = await fetch(uploadUrl, {
     method: "PUT",
-    headers: { "Content-Type": file.type },
+    headers: {
+      "Content-Type": file.type,
+      ...(local ? { Authorization: `Bearer ${getToken()}` } : {}),
+    },
     body: file,
   });
-  if (!put.ok) throw new Error(`Upload ke S3 gagal (${put.status})`);
+  if (!put.ok) throw new Error(`Upload gagal (${put.status})`);
   return key;
 }

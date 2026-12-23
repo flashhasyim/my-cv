@@ -28,6 +28,30 @@ npm run dev                                 # http://localhost:3000  (/api diter
 
 Panel admin: http://localhost:3000/admin (email/password dari `ADMIN_EMAIL`/`ADMIN_PASSWORD`).
 
+## Menjalankan semuanya dengan Docker
+
+```bash
+cp backend/.env.example backend/.env        # lalu isi JWT_SECRET, ADMIN_*, S3_*
+docker compose up -d --build                # http://localhost:3001 (ganti port: WEB_PORT=8080)
+docker compose logs -f                      # lihat log
+docker compose down                         # berhenti; data tetap ada di volume pgdata
+```
+
+Migrasi dan seed berjalan otomatis lewat service `migrate`. Selama `S3_BUCKET` kosong, file yang diunggah
+dari panel admin disimpan di volume `uploads` (maks. 10 MB per file). Kalau `S3_BUCKET` diisi, upload
+langsung ke S3 dan `http://localhost:3001` harus ada di `AllowedOrigins` pada CORS bucket.
+
+### Seeder screenshot project
+
+Taruh gambar di `backend/prisma/seed-images/{aisits,cs-agent,muatmuat}/` (tidak ikut git; tampil urut nama file), lalu:
+
+```bash
+docker compose run --rm seed-screenshots               # dengan Docker
+cd backend && npm run db:seed:screenshots              # tanpa Docker
+```
+
+Galeri yang sudah diisi lewat panel admin dilewati; tambahkan `-- --force` di akhir perintah untuk menggantinya.
+
 ## Menyiapkan AWS
 
 1. **S3**: buat bucket (Block Public Access tetap aktif), pasang CloudFront dengan Origin Access Control,

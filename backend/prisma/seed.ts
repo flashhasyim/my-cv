@@ -164,6 +164,43 @@ async function main() {
             'Mengelola VPS DigitalOcean yang menjalankan beberapa aplikasi Node.js dengan Nginx dan MongoDB; memperkuat keamanan server dengan SSH berbasis key, UFW, dan fail2ban.',
           ],
         },
+        {
+          order: 3,
+          titleEn: 'AI Customer Service Agent & Chat Dashboard',
+          titleId: 'AI Customer Service Agent & Dashboard Chat',
+          techs: [
+            'LLM',
+            'WhatsApp',
+            'Mekari Qontak',
+          ],
+          bulletsEn: [
+            'AI customer service agent for MuatParts on WhatsApp that answers price and product questions using catalog data and versioned playbooks.',
+            'Dashboard for monitoring response time, agent workload, sales funnel, and AI-labelled conversations, with a shared inbox and follow-up reminders.',
+          ],
+          bulletsId: [
+            'AI customer service agent MuatParts di WhatsApp yang menjawab pertanyaan harga dan produk berdasarkan data katalog dan playbook berversi.',
+            'Dashboard untuk memantau kecepatan respons, beban agent, funnel penjualan, dan percakapan berlabel AI, lengkap dengan inbox bersama dan pengingat follow-up.',
+          ],
+        },
+        {
+          order: 4,
+          titleEn: 'muatmuat & MuatParts E-commerce',
+          titleId: 'E-commerce muatmuat & MuatParts',
+          techs: [
+            'Next.js',
+            'REST API',
+            'Midtrans',
+            'BCA QRIS',
+          ],
+          bulletsEn: [
+            'REST APIs and payment integration for the muatmuat logistics and spare-parts marketplace.',
+            'Built and optimized the muatparts PLUS storefront with Next.js, including SEO.',
+          ],
+          bulletsId: [
+            'REST API dan integrasi pembayaran untuk marketplace logistik dan suku cadang muatmuat.',
+            'Membangun dan mengoptimalkan storefront muatparts PLUS dengan Next.js, termasuk SEO.',
+          ],
+        },
       ],
     });
   }
