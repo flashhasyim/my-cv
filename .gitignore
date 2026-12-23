@@ -1,5 +1,3 @@
-# Screenshot project berisi data internal; repo ini publik, jadi jangan di-commit.
-# Asli:
+# Screenshot asli belum disensor (repo ini publik), jangan di-commit.
+# Versi tersensor: backend/prisma/seed-images/
 /project-screenshot/
-# Salinan tersensor untuk seeder (salin manual ke server):
-/backend/prisma/seed-images/

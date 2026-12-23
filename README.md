@@ -43,7 +43,7 @@ langsung ke S3 dan `http://localhost:3001` harus ada di `AllowedOrigins` pada CO
 
 ### Seeder screenshot project
 
-Taruh gambar di `backend/prisma/seed-images/{aisits,cs-agent,muatmuat}/` (tidak ikut git; tampil urut nama file), lalu:
+Taruh gambar di `backend/prisma/seed-images/{aisits,cs-agent,muatmuat}/` (ikut git, jadi sensor dulu data sensitif; tampil urut nama file), lalu:
 
 ```bash
 docker compose run --rm seed-screenshots               # dengan Docker
