@@ -1,2 +1,5 @@
-# Screenshot asli berisi data customer; versi tersensor ada di frontend/public/projects
+# Screenshot project berisi data internal; repo ini publik, jadi jangan di-commit.
+# Asli:
 /project-screenshot/
+# Salinan yang ditampilkan di CV (salin manual ke server):
+/frontend/public/projects/

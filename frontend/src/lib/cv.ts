@@ -46,6 +46,7 @@ export type CvData = {
     techs: string[];
     url: string | null;
     imageUrl: string | null;
+    screenshotUrls: string[];
   }[];
   languages: { id: number; nameEn: string; nameId: string; levelEn: string; levelId: string }[];
 };

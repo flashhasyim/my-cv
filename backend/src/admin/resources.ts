@@ -14,7 +14,7 @@ export const RESOURCES = {
   },
   projects: {
     model: 'project',
-    fields: ['titleEn', 'titleId', 'bulletsEn', 'bulletsId', 'techs', 'url', 'imageKey', 'order'],
+    fields: ['titleEn', 'titleId', 'bulletsEn', 'bulletsId', 'techs', 'url', 'imageKey', 'screenshots', 'order'],
   },
   languages: {
     model: 'language',

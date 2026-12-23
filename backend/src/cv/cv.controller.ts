@@ -27,7 +27,9 @@ export class CvController {
     // Toleran terhadap env tanpa skema (d123.cloudfront.net) atau dengan trailing slash.
     const raw = (this.config.get<string>('ASSET_BASE_URL') ?? '').replace(/\/+$/, '');
     const base = raw && !/^https?:\/\//.test(raw) ? `https://${raw}` : raw;
-    const url = (key?: string | null) => (key ? `${base}/${key}` : null);
+    // Key berawalan "/" adalah file statis di frontend/public, bukan objek S3.
+    const url = (key?: string | null) =>
+      key ? (key.startsWith('/') ? key : `${base}/${key}`) : null;
     return {
       profile: {
         ...profile,
@@ -38,7 +40,11 @@ export class CvController {
       experiences,
       educations,
       skillGroups,
-      projects: projects.map((p) => ({ ...p, imageUrl: url(p.imageKey) })),
+      projects: projects.map((p) => ({
+        ...p,
+        imageUrl: url(p.imageKey),
+        screenshotUrls: p.screenshots.map(url),
+      })),
       languages,
     };
   }

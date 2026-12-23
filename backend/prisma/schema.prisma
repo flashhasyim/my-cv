@@ -75,6 +75,8 @@ model Project {
   techs     String[]
   url       String?
   imageKey  String?
+  // key S3, atau path "/projects/..." dari frontend/public
+  screenshots String[] @default([])
   order     Int      @default(0)
 }
 

@@ -143,6 +143,12 @@ async function main() {
           titleId: 'AISITS — Sistem Pelacakan Kapal AIS',
           techs: ['MongoDB', 'Node.js', 'Geospatial'],
           url: 'https://aisits-phe.rams.co.id',
+          screenshots: [
+            '/projects/aisits/detail-kapal.webp',
+            '/projects/aisits/peta.webp',
+            '/projects/aisits/alert.webp',
+            '/projects/aisits/cuaca-maritim.webp',
+          ],
           bulletsEn: [
             'Built a web application for monitoring vessel movement from AIS data, backed by MongoDB, deployed at aisits-phe.rams.co.id.',
             'Performed geospatial traffic analysis of the Lombok Strait Traffic Separation Scheme, classifying north–south transits from crossing traffic using MultiPolygon queries.',
@@ -162,6 +168,57 @@ async function main() {
           ],
           bulletsId: [
             'Mengelola VPS DigitalOcean yang menjalankan beberapa aplikasi Node.js dengan Nginx dan MongoDB; memperkuat keamanan server dengan SSH berbasis key, UFW, dan fail2ban.',
+          ],
+        },
+        {
+          order: 3,
+          titleEn: 'AI Customer Service Agent & Chat Dashboard',
+          titleId: 'AI Customer Service Agent & Dashboard Chat',
+          techs: [
+            'LLM',
+            'WhatsApp',
+            'Mekari Qontak',
+          ],
+          bulletsEn: [
+            'AI customer service agent for MuatParts on WhatsApp that answers price and product questions using catalog data and versioned playbooks.',
+            'Dashboard for monitoring response time, agent workload, sales funnel, and AI-labelled conversations, with a shared inbox and follow-up reminders.',
+          ],
+          bulletsId: [
+            'AI customer service agent MuatParts di WhatsApp yang menjawab pertanyaan harga dan produk berdasarkan data katalog dan playbook berversi.',
+            'Dashboard untuk memantau kecepatan respons, beban agent, funnel penjualan, dan percakapan berlabel AI, lengkap dengan inbox bersama dan pengingat follow-up.',
+          ],
+          screenshots: [
+            '/projects/cs-agent/inbox.webp',
+            '/projects/cs-agent/ringkasan.webp',
+            '/projects/cs-agent/analisa-ai.webp',
+            '/projects/cs-agent/antrian.webp',
+            '/projects/cs-agent/daftar-room.webp',
+            '/projects/cs-agent/playbook.webp',
+            '/projects/cs-agent/kalender-pengingat.webp',
+          ],
+        },
+        {
+          order: 4,
+          titleEn: 'muatmuat & MuatParts E-commerce',
+          titleId: 'E-commerce muatmuat & MuatParts',
+          techs: [
+            'Next.js',
+            'REST API',
+            'Midtrans',
+            'BCA QRIS',
+          ],
+          bulletsEn: [
+            'REST APIs and payment integration for the muatmuat logistics and spare-parts marketplace.',
+            'Built and optimized the muatparts PLUS storefront with Next.js, including SEO.',
+          ],
+          bulletsId: [
+            'REST API dan integrasi pembayaran untuk marketplace logistik dan suku cadang muatmuat.',
+            'Membangun dan mengoptimalkan storefront muatparts PLUS dengan Next.js, termasuk SEO.',
+          ],
+          screenshots: [
+            '/projects/muatmuat/muatparts-plus.webp',
+            '/projects/muatmuat/muatparts.webp',
+            '/projects/muatmuat/muatmuat.webp',
           ],
         },
       ],
